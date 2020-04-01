@@ -19,4 +19,10 @@ Detects if components have issues or unresponsive
 | ---------        |:------------------:|
 | Request Power    | Failure(Component) |
 |                  | Event (SYP)        |
-|                  | Issue Notice       |
+
+## Events
+
+* Component Shutdown
+* Component failed to shutdown
+* CPU high usage
+* Low memory left
