@@ -1,28 +1,31 @@
 # Welcome to the HouseGuard-SystemProcessor wiki!
-
+The hearbeat of the system and easily the most important to ensure the system does not fail.
 
 ## Behaviour
-Monitors queue health between components as well as accessing the OS to calculate component performance in its use. 
-Shutdowns and restarts components if told. 
-Detects if components have issues or unresponsive
+Monitors health of the components as well as accessing the OS to calculate component performance in its use. 
+Restart the OS if needed. Detects if components have shutdown.
 
 ## System Processor Requirements
-1. The component must periodically check on amount of queues open every 5 minutes. Determine whether their size breaches queue sizes, if so publish issue notice with the named queue.
-1. If a request power topic is received the component must shutdown that process that is listed e.g. DBM and restart if also informed. It should check this message periodically every 10 seconds.
-1. If the component finds a component not running on the process list it must publish a Failure message if the component is not FH. If the component is FH it must attempt to restart the node up to 3 times. If the node does not start up successfully it must publish an event message.
-1. The component must check the memory space of the target routinely that free space is not being sucked up. The prime objective is to alert through an Event.SYP if this is noticed at memory capacity of over 5% per 7 days.
-
+1. The component must determine how many images camera monitor has created and alert if memory is high. It must delete them if they are older than 5 days.
+1. The node must publish a status update every minute on the components that are not alive. If a component is not alive between 8:00am and 8:30am then it must not publish a failure message. 
+1. If the component finds a component not running on the process list it must publish a Failure message if the component is not FH. If the component is FH it must attempt to restart the hardware and publish a email telling the user about the manual restart. This must be checked every minute. The failure message cannot be sent if a message has already been sent for that node.
 
 ## Interface
 
 | Subscribe Topics | Publish Topics     |
 | ---------        |:------------------:|
-| Request Power    | Failure(Component) |
+|                  | Failure(Component) |
 |                  | Event (SYP)        |
+|                  | Status Update      |
 
 ## Events
 
-* Component Shutdown
-* Component failed to shutdown
 * CPU high usage
 * Low memory left
+
+## Status
+
+* CPU
+* MEMORY
+* Components alive
+* Live time
