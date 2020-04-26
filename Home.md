@@ -20,6 +20,7 @@ Restart the OS if needed. Detects if components have shutdown.
 
 ## Events
 
+* Fault Handler is dead
 * CPU high usage
 * Low memory left
 
