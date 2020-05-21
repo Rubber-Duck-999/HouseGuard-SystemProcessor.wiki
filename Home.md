@@ -16,16 +16,14 @@ Restart the OS if needed. Detects if components have shutdown.
 | ---------        |:------------------:|
 |                  | Failure(Component) |
 |                  | Event (SYP)        |
-|                  | Status Update      |
+|                  | Status (SYP)       |
 
 ## Events
 
 * Fault Handler is dead
 * CPU high usage
 
-## Status
+## Status SYP
 
-* CPU
-* MEMORY
-* Components alive
-* Live time
+* Highest CPU Usage
+* Memory left
