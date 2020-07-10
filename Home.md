@@ -25,5 +25,6 @@ Restart the OS if needed. Detects if components have shutdown.
 
 ## Status SYP
 
+* Temperature CPU
 * Highest CPU Usage
 * Memory left
